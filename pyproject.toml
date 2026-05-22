@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gif-of-life"
+version = "1.0.0"
+description = "A CLI utility to export game of life simulations as a GIF"
+readme = "README.md"
+requires-python = ">=3.10"
+
+dependencies = [numpy, PIL]
+
+[project.scripts]
+gif-of-life = "gif_of_life.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
