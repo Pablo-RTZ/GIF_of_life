@@ -138,18 +138,23 @@ def list2array_bounds(coords_list, bounds):
     
     return grid
 
-def save_frame(grid, step, multiplier=4):
+def save_frame(grid, step, multiplier=4, output_path=None):
     """
-    Save a grid frame as a PNG image to GIF_of_life/Frames/.
+    Save a grid frame as a PNG image.
     
     Args:
         grid: 2D numpy array with 0/1 integers
         step: Frame number for naming
         multiplier: Number of pixels per cell on each side (default: 4)
+        output_path: Directory to save frames (default: repo Frames directory)
     """
-    # Create path to Frames directory (relative to this file's location)
-    frames_dir = os.path.join(os.path.dirname(__file__), '../../Frames')
-    frames_dir = os.path.abspath(frames_dir)
+    # Create path to Frames directory
+    if output_path is None:
+        frames_dir = os.path.join(os.path.dirname(__file__), '../../Frames')
+        frames_dir = os.path.abspath(frames_dir)
+    else:
+        frames_dir = os.path.join(output_path, 'Frames')
+        os.makedirs(frames_dir, exist_ok=True)
     
     # Create directory if it doesn't exist
     os.makedirs(frames_dir, exist_ok=True)

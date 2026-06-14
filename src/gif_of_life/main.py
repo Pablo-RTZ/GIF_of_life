@@ -53,16 +53,11 @@ def main():
     else:
         output_path = args.output_path
     
-    # Create Frames directory if it doesn't exist
-    frames_dir = os.path.join(os.path.dirname(__file__), '../../Frames')
-    frames_dir = os.path.abspath(frames_dir)
-    os.makedirs(frames_dir, exist_ok=True)
-    
     # Save initial configuration 5 times
     current_generation = alive_cells
     grid = list2array_bounds(current_generation, bounds)
     for i in range(5):
-        save_frame(grid, i, multiplier=args.multiplier)
+        save_frame(grid, i, multiplier=args.multiplier, output_path=output_path)
     
     # Run simulation and save frames
     frame_number = 5
@@ -74,12 +69,11 @@ def main():
         grid = list2array_bounds(current_generation, bounds)
         
         # Save frame
-        save_frame(grid, frame_number, multiplier=args.multiplier)
+        save_frame(grid, frame_number, multiplier=args.multiplier, output_path=output_path)
         frame_number += 1
     
     # Create GIF from frames
-    repo_root = os.path.join(os.path.dirname(__file__), '../..')
-    repo_root = os.path.abspath(repo_root)
+    frames_dir = os.path.join(output_path, 'Frames')
     
     try:
         frames = []
@@ -90,7 +84,7 @@ def main():
                 frames.append(Image.open(frame_path))
         
         if frames:
-            gif_path = os.path.join(repo_root, 'game_of_life.gif')
+            gif_path = os.path.join(output_path, 'game_of_life.gif')
             frames[0].save(gif_path, 
                            save_all=True, 
                            append_images=frames[1:], 
